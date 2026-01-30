@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Projects | Amine Gharbi</title>
+
+        <!-- Styles -->
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="stylesheet" href="assets/css/animations.css" />
+
+        <style>
+            /* Ensure project cards match About page hover style */
+            .project {
+                background: #111418;
+                border-radius: 12px;
+                padding: 1.5rem 2rem;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                transition:
+                    transform 0.35s cubic-bezier(0.25, 1.5, 0.5, 1),
+                    box-shadow 0.35s ease,
+                    background-color 0.35s ease,
+                    color 0.35s ease;
+                cursor: pointer;
+                display: block;
+                transform-origin: center;
+            }
+
+            .project:hover {
+                transform: scale(1.22);
+                background-color: #9cc5ff;
+                color: #111418;
+                box-shadow: 0 20px 50px rgba(156, 197, 255, 0.6);
+            }
+
+            .project h2,
+            .project p,
+            .status {
+                color: inherit;
+                margin: 0;
+            }
+
+            .project h2 {
+                font-size: 1.5rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .project p {
+                margin-top: 0.4rem;
+                font-size: 1.05rem;
+            }
+
+            .status {
+                display: inline-block;
+                font-weight: 600;
+                margin-top: 0.5rem;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Header / Navigation -->
+        <header>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="index.html" class="underline-link">Home</a>
+                    </li>
+                    <li>
+                        <a href="about.html" class="underline-link">About</a>
+                    </li>
+                    <li>
+                        <a href="projects.html" class="underline-link"
+                            >Projects</a
+                        >
+                    </li>
+                    <li>
+                        <a href="contact.html" class="underline-link"
+                            >Contact</a
+                        >
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Hero -->
+        <main class="container hero">
+            <h1
+                class="fade-up delay-01 gradient-text"
+                style="font-size: 4.2rem"
+            >
+                Projects
+            </h1>
+            <p
+                class="fade-up delay-02"
+                style="
+                    font-size: 1.25rem;
+                    max-width: 720px;
+                    margin-top: 1rem;
+                    opacity: 0.9;
+                "
+            >
+                A selection of things I’ve built — spanning web, software, and
+                robotics.
+            </p>
+        </main>
+
+        <!-- Projects Cards -->
+        <section class="timeline stagger">
+            <div class="project stagger-child fade-up delay-01">
+                <h2>Ahlan App</h2>
+                <p>A website dedicated to Arab culture.</p>
+                <p><span class="status">National Winner</span></p>
+                <p>
+                    Live demo:
+                    <a
+                        href="https://ahlan-red.vercel.app"
+                        target="_blank"
+                        class="underline-link"
+                    >
+                        ahlan-red.vercel.app
+                    </a>
+                </p>
+            </div>
+
+            <div class="project stagger-child fade-up delay-02">
+                <h2>PyChessBot</h2>
+                <p>
+                    A Python-powered chess game with three difficulty levels.
+                    The hardest level uses the Minimax algorithm to evaluate
+                    positions and choose the best move.
+                </p>
+                <p>
+                    Repository:
+                    <a
+                        href="https://github.com/gharbighariib/pychess-bot"
+                        target="_blank"
+                        class="underline-link"
+                    >
+                        GitHub
+                    </a>
+                </p>
+            </div>
+
+            <div class="project stagger-child fade-up delay-03">
+                <h2>Football Player Robot</h2>
+                <p>
+                    Built for a regional competition. A robot using DC motors,
+                    Arduino, and a servo to shoot the ball autonomously.
+                </p>
+                <p><span class="status">Completed</span></p>
+            </div>
+
+            <div class="project stagger-child fade-up delay-04">
+                <h2>SnapChess</h2>
+                <p>
+                    A Godot-powered chess game for browser and mobile platforms.
+                    Currently in development.
+                </p>
+                <p><span class="status">In Progress</span></p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 Amine Gharbi. All rights reserved.</p>
+        </footer>
+
+        <!-- Scripts -->
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/scroll.js"></script>
+    </body>
+</html>

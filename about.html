@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>About | Amine Gharbi</title>
+
+        <!-- Styles -->
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="stylesheet" href="assets/css/animations.css" />
+
+        <style>
+            /* Timeline container */
+            .timeline {
+                display: flex;
+                flex-direction: column;
+                gap: 1.8rem;
+                max-width: 800px;
+                margin: 3rem auto;
+                padding: 0 1rem;
+            }
+
+            /* Card */
+            .card {
+                background: #111418;
+                border-radius: 12px;
+                padding: 1.5rem 2rem;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                cursor: pointer;
+                transform-origin: center;
+                transition:
+                    transform 0.3s cubic-bezier(0.25, 1.5, 0.5, 1),
+                    box-shadow 0.3s ease,
+                    background-color 0.3s ease,
+                    color 0.3s ease;
+                display: block;
+            }
+
+            /* Hover effect: grow + color + shadow */
+            .card:hover {
+                transform: scale(1.08);
+                background-color: #9cc5ff;
+                color: #111418;
+                box-shadow: 0 16px 40px rgba(156, 197, 255, 0.6);
+            }
+
+            /* Text color follows card on hover */
+            .card h2,
+            .card p,
+            .date-prefix {
+                margin: 0;
+                color: inherit;
+            }
+
+            /* Card title */
+            .card h2 {
+                font-size: 1.5rem;
+            }
+
+            /* Card paragraph */
+            .card p {
+                margin-top: 0.4rem;
+                font-size: 1.05rem;
+            }
+
+            /* Date prefix */
+            .date-prefix {
+                font-weight: 600;
+                margin-right: 0.5rem;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Header -->
+        <header>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="index.html" class="underline-link">Home</a>
+                    </li>
+                    <li>
+                        <a href="about.html" class="underline-link">About</a>
+                    </li>
+                    <li>
+                        <a href="projects.html" class="underline-link"
+                            >Projects</a
+                        >
+                    </li>
+                    <li>
+                        <a href="contact.html" class="underline-link"
+                            >Contact</a
+                        >
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Hero -->
+        <main class="container hero">
+            <h1
+                class="fade-up delay-01 gradient-text"
+                style="font-size: 4.2rem"
+            >
+                About Me
+            </h1>
+            <p
+                class="fade-up delay-02"
+                style="
+                    font-size: 1.25rem;
+                    max-width: 720px;
+                    margin-top: 1rem;
+                    opacity: 0.9;
+                "
+            >
+                I’m Amine Gharbi, a 10th grader from Morocco. Here’s a snapshot
+                of my achievements — coding, robotics, public speaking, and
+                certifications.
+            </p>
+        </main>
+
+        <!-- Timeline Cards -->
+        <section class="timeline stagger">
+            <!-- Most recent first -->
+            <div class="card stagger-child fade-up delay-01">
+                <h2>
+                    <span class="date-prefix">16 Jan 2026</span>National Winner
+                    ArabCodeWeek
+                </h2>
+                <p>Ahlan App project won the national competition.</p>
+            </div>
+
+            <div class="card stagger-child fade-up delay-02">
+                <h2>
+                    <span class="date-prefix">13 Sep 2025</span>MIMO Python
+                    Developer Certification
+                </h2>
+                <p>Certified as a Python developer by MIMO.</p>
+            </div>
+
+            <div class="card stagger-child fade-up delay-03">
+                <h2>
+                    <span class="date-prefix">17 Jul 2025</span>Spanish B2.1
+                    Certification
+                </h2>
+                <p>Official B2.1 certification achieved in Spanish.</p>
+            </div>
+
+            <div class="card stagger-child fade-up delay-04">
+                <h2>
+                    <span class="date-prefix">29 Jun 2025</span>National Coding
+                    Meet-up
+                </h2>
+                <p>
+                    Attended "Made in Morocco" coding meet-up — youngest
+                    participant!
+                </p>
+            </div>
+
+            <div class="card stagger-child fade-up delay-05">
+                <h2>
+                    <span class="date-prefix">25 Jun 2025</span>English
+                    Proficiency Certificate
+                </h2>
+                <p>Official English proficiency level certificate acquired.</p>
+            </div>
+
+            <div class="card stagger-child fade-up delay-06">
+                <h2>
+                    <span class="date-prefix">21 May 2025</span>Regional Coding
+                    Contest
+                </h2>
+                <p>Won with PyChess Bot.</p>
+            </div>
+
+            <div class="card stagger-child fade-up delay-07">
+                <h2>
+                    <span class="date-prefix">12 Mar 2025</span>English Public
+                    Speaking
+                </h2>
+                <p>Runner-up in English public speaking competition.</p>
+            </div>
+
+            <div class="card stagger-child fade-up delay-08">
+                <h2>
+                    <span class="date-prefix">20 May 2024</span>Regional
+                    Robotics Competition
+                </h2>
+                <p>Participated with my robotics project.</p>
+            </div>
+
+            <div class="card stagger-child fade-up delay-09">
+                <h2>
+                    <span class="date-prefix">20 Apr 2024</span>Spanish Public
+                    Speaking
+                </h2>
+                <p>Runner-up in local Spanish public speaking competition.</p>
+            </div>
+
+            <div class="card stagger-child fade-up delay-10">
+                <h2>
+                    <span class="date-prefix">15 Apr 2024</span>Local Robotics
+                    Competition
+                </h2>
+                <p>Won with the Football Player Robot project.</p>
+            </div>
+
+            <div class="card stagger-child fade-up delay-11">
+                <h2>
+                    <span class="date-prefix">31 Dec 2022</span>National Scratch
+                    Coding Competition
+                </h2>
+                <p>
+                    Participated in the national competition, testing my skills
+                    among peers.
+                </p>
+            </div>
+
+            <div class="card stagger-child fade-up delay-12">
+                <h2>
+                    <span class="date-prefix">14 Dec 2022</span>Scratch
+                    Certification
+                </h2>
+                <p>
+                    Official Scratch certificate obtained, starting my coding
+                    journey.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 Amine Gharbi. All rights reserved.</p>
+        </footer>
+
+        <!-- Scripts -->
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/scroll.js"></script>
+    </body>
+</html>

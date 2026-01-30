@@ -1,0 +1,308 @@
+/* ===============================
+   animations.css
+   Reusable animation utilities for the portfolio
+   =============================== */
+
+/* --------- Accessibility: reduce motion --------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* --------- Default animation timing --------- */
+:root {
+    --anim-fast: 0.22s;
+    --anim-medium: 0.48s;
+    --anim-slow: 0.9s;
+    --ease-std: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+/* --------- Fade & reveal utilities --------- */
+/* simple fade-in on load */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn var(--anim-medium) var(--ease-std) forwards;
+}
+
+/* slide up into view */
+.fade-up {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp var(--anim-medium) var(--ease-std) forwards;
+}
+
+/* slide-left / slide-right */
+.slide-left {
+    opacity: 0;
+    transform: translateX(18px);
+    animation: slideLeft var(--anim-medium) var(--ease-std) forwards;
+}
+.slide-right {
+    opacity: 0;
+    transform: translateX(-18px);
+    animation: slideRight var(--anim-medium) var(--ease-std) forwards;
+}
+
+/* slower reveal (good for hero elements) */
+.reveal-slow {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: reveal var(--anim-slow) var(--ease-std) forwards;
+}
+
+/* small delay utility classes */
+.delay-01 {
+    animation-delay: 0.08s;
+}
+.delay-02 {
+    animation-delay: 0.16s;
+}
+.delay-03 {
+    animation-delay: 0.26s;
+}
+.delay-04 {
+    animation-delay: 0.36s;
+}
+.delay-05 {
+    animation-delay: 0.46s;
+}
+
+/* --------- Text reveal (clip) --------- */
+.text-reveal {
+    display: inline-block;
+    transform: translateZ(0);
+    position: relative;
+    overflow: hidden;
+}
+.text-reveal > span {
+    display: inline-block;
+    transform: translateY(100%);
+    animation: textSlide var(--anim-medium) var(--ease-std) forwards;
+}
+
+/* --------- Gradient / animated text --------- */
+.gradient-text {
+    background: linear-gradient(90deg, #6a5acd, #00ced1, #6a5acd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200% 100%;
+    animation: gradientShift 3.6s linear infinite;
+}
+
+/* --------- Button micro-interactions --------- */
+.btn {
+    transition:
+        transform 0.18s var(--ease-std),
+        box-shadow 0.18s var(--ease-std);
+}
+.btn:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 14px 30px rgba(106, 90, 205, 0.12);
+}
+
+/* soft press effect on active */
+.btn:active {
+    transform: translateY(-1px) scale(0.997);
+    transition-duration: 0.12s;
+}
+
+/* CSS-only ripple for buttons (works on :active) */
+.btn--ripple {
+    position: relative;
+    overflow: hidden;
+}
+.btn--ripple::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transition:
+        transform 0.5s var(--ease-std),
+        opacity 0.35s;
+    pointer-events: none;
+}
+.btn--ripple:active::after {
+    transform: translate(-50%, -50%) scale(18);
+    opacity: 1;
+    transition:
+        transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1),
+        opacity 0.35s;
+}
+
+/* --------- Card / project hover lift --------- */
+.card-lift {
+    transition:
+        transform 0.28s var(--ease-std),
+        box-shadow 0.28s var(--ease-std);
+    will-change: transform;
+}
+.card-lift:hover {
+    transform: translateY(-10px) rotate(-0.35deg);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.56);
+}
+
+/* --------- Image subtle pop --------- */
+.img-pop {
+    transition:
+        transform 0.32s var(--ease-std),
+        filter 0.32s var(--ease-std);
+}
+.img-pop:hover {
+    transform: scale(1.03);
+    filter: saturate(1.06) contrast(1.02);
+}
+
+/* --------- Glowing underline for links --------- */
+.underline-link {
+    position: relative;
+    display: inline-block;
+}
+.underline-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, #6a5acd, #00ced1);
+    transition: width 0.32s var(--ease-std);
+}
+.underline-link:hover::after {
+    width: 100%;
+}
+
+/* --------- Floating badge / status pulse --------- */
+.pulse {
+    position: relative;
+}
+.pulse::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 auto auto;
+    right: -8px;
+    top: -8px;
+    width: 8px;
+    height: 8px;
+    background: #6a5acd;
+    border-radius: 50%;
+    box-shadow: 0 0 0 rgba(106, 90, 205, 0.5);
+    animation: pulse 1.8s ease-in-out infinite;
+}
+
+/* --------- Stagger helpers (use on parent) --------- */
+/* Add class "stagger" to a parent and "stagger-child" to children.
+   Then you can use delay utility classes (delay-01..05) on each child. */
+.stagger {
+    --st: 0.06s;
+}
+.stagger .stagger-child {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fadeUp var(--anim-medium) var(--ease-std) forwards;
+}
+
+/* --------- Keyframes --------- */
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes slideLeft {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes slideRight {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes textSlide {
+    to {
+        transform: translateY(0%);
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(106, 90, 205, 0.35);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(106, 90, 205, 0.02);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(106, 90, 205, 0);
+    }
+}
+
+/* --------- Tiny utilities --------- */
+.hidden-visually {
+    border: 0 !important;
+    clip: rect(1px, 1px, 1px, 1px);
+    -webkit-clip-path: inset(50%);
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    padding: 0;
+    white-space: nowrap;
+    position: absolute;
+}
+
+.stagger-child {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.6s ease-out,
+        transform 0.6s ease-out;
+}
+
+.stagger-child.fade-up-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --------- Example combos (optional classes you can apply) --------- */
+/* .hero-title { font-size: 2.8rem; } */
+/* <h1 class="hero-title fade-up delay-02 gradient-text">Amine Gharbi</h1> */
