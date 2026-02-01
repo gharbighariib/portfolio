@@ -1,0 +1,452 @@
+/* ===============================
+   Congenial Font
+================================ */
+@font-face {
+    font-family: "Congenial";
+    src: url("../fonts/Congenial.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* ===============================
+   Theme Variables (Dark = default)
+================================ */
+:root {
+    --bg: #0f1115;
+    --panel: #111418;
+    --text: #e6eef6;
+    --muted: rgba(230, 238, 246, 0.85);
+    --accent: #6a5acd;
+    --accent-hover: #5846b2;
+    --radius: 10px;
+    --hover-accent: #9cc5ff; /* hover glow color */
+}
+
+/* Light theme (toggle by adding .light-theme on <body>) */
+.light-theme {
+    --bg: #f7f9fc;
+    --panel: #ffffff;
+    --text: #111418;
+    --muted: rgba(17, 20, 24, 0.6);
+    --accent: #5061d6;
+    --accent-hover: #3f49a8;
+    --hover-accent: #9cc5ff;
+}
+
+/* ===============================
+   Global Reset & Body
+================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html,
+body {
+    height: 100%;
+}
+body {
+    font-family:
+        "Congenial",
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        "Helvetica Neue",
+        Arial;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ===============================
+   Header / Nav
+================================ */
+header {
+    background: var(--panel);
+    padding: 1rem 2rem;
+    transition:
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+header.header-sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1.6rem;
+    align-items: center;
+}
+nav ul li a {
+    color: var(--text);
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+nav ul li a:hover {
+    color: var(--accent);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1200;
+    border: none;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.04),
+        rgba(255, 255, 255, 0.02)
+    );
+    color: var(--text);
+    padding: 0.45rem 0.6rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    transition:
+        transform 0.18s ease,
+        background 0.18s ease,
+        color 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+}
+.theme-toggle:active {
+    transform: scale(0.98);
+}
+.theme-toggle .icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+}
+
+/* ===============================
+   Container & Hero
+================================ */
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+.hero {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* ===============================
+   Headings & text
+================================ */
+h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    margin: 0 0 0.6rem;
+}
+h2 {
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem;
+}
+h3 {
+    font-size: 1.15rem;
+    margin: 0 0 0.4rem;
+}
+p {
+    font-size: 1.05rem;
+    margin: 0 0 1rem;
+    opacity: 0.95;
+}
+
+/* Gradient text */
+.gradient-text {
+    background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--hover-accent),
+        var(--accent)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200% 100%;
+    animation: gradientShift 4s linear infinite;
+}
+
+/* ===============================
+   Buttons / Links
+================================ */
+.btn,
+.email-link {
+    display: inline-block;
+    padding: 0.65rem 1.2rem;
+    border-radius: var(--radius);
+    font-weight: 800;
+    background: var(--accent);
+    color: white;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        background 0.18s ease;
+}
+.btn:hover,
+.email-link:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 14px 30px rgba(80, 97, 214, 0.12);
+    background: var(--accent-hover);
+}
+
+/* ===============================
+   Projects Page Cards
+================================ */
+.project,
+.project-card {
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition:
+        transform 0.37s cubic-bezier(0.22, 1.4, 0.37, 1),
+        box-shadow 0.37s ease,
+        background-color 0.35s ease,
+        color 0.35s ease;
+    cursor: pointer;
+    transform-origin: center;
+}
+
+.project:hover,
+.project-card:hover {
+    transform: scale(1.22);
+    background-color: var(--hover-accent);
+    color: #111418; /* dark text on hover for contrast */
+    box-shadow: 0 30px 70px rgba(156, 197, 255, 0.6);
+}
+
+.light-theme .project,
+.light-theme .project-card {
+    background: #f0f6ff;
+    color: var(--text);
+    box-shadow: 0 8px 24px rgba(17, 20, 24, 0.06);
+}
+
+.light-theme .project:hover,
+.light-theme .project-card:hover {
+    background-color: var(--hover-accent);
+    color: #111418;
+    box-shadow: 0 30px 70px rgba(156, 197, 255, 0.55);
+}
+
+/* ===============================
+   Timeline / Cards
+================================ */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    max-width: 820px;
+    margin: 2.6rem auto;
+    padding: 0 1rem;
+}
+
+/* Card base */
+.card {
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition:
+        transform 0.37s cubic-bezier(0.22, 1.4, 0.37, 1),
+        box-shadow 0.37s ease,
+        background-color 0.35s ease,
+        color 0.35s ease;
+    cursor: pointer;
+    transform-origin: center;
+    will-change: transform;
+}
+.card:hover {
+    transform: scale(1.22);
+    background-color: var(--hover-accent);
+    color: #111418;
+    box-shadow: 0 30px 70px rgba(156, 197, 255, 0.6);
+}
+
+/* Card text uses inherited color */
+.card h2,
+.card p,
+.date-prefix {
+    margin: 0;
+    color: inherit;
+}
+.card h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+}
+.card p {
+    margin-top: 0.45rem;
+    font-size: 1.02rem;
+}
+.date-prefix {
+    font-weight: 700;
+    margin-right: 0.5rem;
+    opacity: 0.9;
+}
+.status {
+    display: inline-block;
+    padding: 0.25rem 0.55rem;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+/* Light theme card overrides */
+.light-theme .card {
+    background: #f0f6ff;
+    box-shadow: 0 8px 24px rgba(17, 20, 24, 0.06);
+    color: var(--text);
+}
+.light-theme .card:hover {
+    background-color: var(--hover-accent);
+    color: #111418;
+    box-shadow: 0 30px 70px rgba(156, 197, 255, 0.55);
+}
+.light-theme .status {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ===============================
+   Stagger + scroll reveal
+================================ */
+.stagger-child {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    transition:
+        opacity 0.6s ease-out,
+        transform 0.6s ease-out;
+}
+.stagger-child.fade-up-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+.delay-01 {
+    animation-delay: 0.06s;
+}
+.delay-02 {
+    animation-delay: 0.14s;
+}
+.delay-03 {
+    animation-delay: 0.24s;
+}
+.delay-04 {
+    animation-delay: 0.34s;
+}
+.delay-05 {
+    animation-delay: 0.44s;
+}
+
+/* ===============================
+   Footer
+================================ */
+footer {
+    padding: 1.5rem 2rem;
+    text-align: center;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* ===============================
+   Utilities & responsive tweaks
+================================ */
+.underline-link {
+    position: relative;
+    display: inline-block;
+}
+.underline-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--hover-accent));
+    transition: width 0.28s ease;
+}
+.underline-link:hover::after {
+    width: 100%;
+}
+
+@media (max-width: 880px) {
+    nav ul {
+        gap: 1rem;
+    }
+    .theme-toggle {
+        right: 0.65rem;
+        top: 0.7rem;
+        padding: 0.45rem 0.55rem;
+    }
+    .container {
+        padding: 2.2rem 1.2rem;
+    }
+    .hero {
+        min-height: calc(100vh - 120px);
+        padding-top: 1.2rem;
+        padding-bottom: 1.2rem;
+    }
+    .card {
+        padding: 1.05rem 1rem;
+    }
+    h1 {
+        font-size: clamp(1.9rem, 6.5vw, 3.4rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .stagger-child,
+    .theme-toggle,
+    .btn {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ============== Keyframes ============== */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
